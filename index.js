@@ -148,3 +148,47 @@ headerStyle.textContent = `
 `;
 document.head.appendChild(headerStyle);
 footerStyle.textContent += '@media screen and (max-width: 562px) { footer .img-foot img { width: clamp(180px, 55vw, 240px); height: auto; } }';
+
+// Messenger prompt. The green dot shows only during clinic hours (Mon to Sat, 9am to 6pm, Manila time).
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.querySelector('.msg-btn');
+    if (!button) return;
+
+    const manila = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const open = manila.getUTCDay() !== 0 && manila.getUTCHours() >= 9 && manila.getUTCHours() < 18;
+
+    const style = document.createElement('style');
+    style.textContent = `
+        .msg-btn { border: 2px solid #fff; box-sizing: border-box; }
+        .msg-dot { position: absolute; top: 0; right: 0; width: 14px; height: 14px; border-radius: 50%; background: #22c55e; border: 2px solid #fff; }
+        .msg-tip { position: fixed; right: 20px; bottom: 92px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 14px 14px 4px 14px; background: #fff; box-shadow: 0 4px 18px rgba(30, 27, 66, .2); font-size: 14px; font-weight: 600; animation: msg-in .3s ease both; }
+        .msg-tip a { color: #1e1b42; text-decoration: none; }
+        .msg-tip button { width: 28px; height: 28px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #6b6b7b; font-size: 18px; cursor: pointer; }
+        body:has(.small-nav.showNav) .msg-tip { display: none; }
+        @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
+        @media (prefers-reduced-motion: reduce) { .msg-tip { animation: none; } }
+    `;
+    document.head.appendChild(style);
+
+    if (open) {
+        const dot = document.createElement('span');
+        dot.className = 'msg-dot';
+        button.appendChild(dot);
+        button.setAttribute('aria-label', 'Message us on Messenger. The clinic is open now.');
+    }
+
+    let seen = false;
+    try { seen = sessionStorage.getItem('msgTipSeen'); } catch (e) {}
+    if (seen) return;
+
+    setTimeout(function () {
+        const tip = document.createElement('div');
+        tip.className = 'msg-tip';
+        tip.innerHTML = `<a href="${button.href}" target="_blank" rel="noopener">Got questions? Message us!</a><button type="button" aria-label="Dismiss">&times;</button>`;
+        document.body.appendChild(tip);
+        try { sessionStorage.setItem('msgTipSeen', '1'); } catch (e) {}
+        const remove = function () { tip.remove(); };
+        tip.querySelector('button').addEventListener('click', remove);
+        setTimeout(remove, 10000);
+    }, 2000);
+});
