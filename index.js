@@ -149,13 +149,10 @@ headerStyle.textContent = `
 document.head.appendChild(headerStyle);
 footerStyle.textContent += '@media screen and (max-width: 562px) { footer .img-foot img { width: clamp(180px, 55vw, 240px); height: auto; } }';
 
-// Messenger prompt. The green dot shows only during clinic hours (Mon to Sat, 9am to 6pm, Manila time).
+// Messenger prompt and green dot.
 document.addEventListener("DOMContentLoaded", function () {
     const button = document.querySelector('.msg-btn');
     if (!button) return;
-
-    const manila = new Date(Date.now() + 8 * 60 * 60 * 1000);
-    const open = manila.getUTCDay() !== 0 && manila.getUTCHours() >= 9 && manila.getUTCHours() < 18;
 
     const style = document.createElement('style');
     style.textContent = `
@@ -170,12 +167,9 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
     document.head.appendChild(style);
 
-    if (open) {
-        const dot = document.createElement('span');
-        dot.className = 'msg-dot';
-        button.appendChild(dot);
-        button.setAttribute('aria-label', 'Message us on Messenger. The clinic is open now.');
-    }
+    const dot = document.createElement('span');
+    dot.className = 'msg-dot';
+    button.appendChild(dot);
 
     let seen = false;
     try { seen = sessionStorage.getItem('msgTipSeen'); } catch (e) {}
