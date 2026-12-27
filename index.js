@@ -33,7 +33,7 @@ const addDataToHTML = () => {
                 <div class="description">${service.description}</div>
             </div>
             <div class="learn-more-container">
-                <a href="${service.name}.html"><button class="learn-more">Learn more</button></a>
+                <a href="${service.name.includes(' ') ? service.name.toLowerCase().replace(/ /g, '-') : service.name}.html"><button class="learn-more">Learn more</button></a>
             </div>`;
             listServiceHTML.appendChild(newService);
         });
