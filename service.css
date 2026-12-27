@@ -62,3 +62,4 @@
     .svc .svc-cta > div { padding-bottom: 20px; }
     .svc .svc-cta > img { order: 0; max-width: 300px; }
 }
+.svc .svc-cta { background: none; border-radius: 0; }
