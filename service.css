@@ -63,3 +63,9 @@
     .svc .svc-cta > img { order: 0; max-width: 300px; }
 }
 .svc .svc-cta { background: none; border-radius: 0; }
+
+/* Photo sits directly on the footer, text centered beside it */
+.svc { padding-bottom: 0; }
+.svc .svc-cta { margin-bottom: 0; padding-top: 0; }
+.svc .svc-cta > div { padding-bottom: 0; }
+@media (max-width: 700px) { .svc .svc-cta > div { padding-bottom: 20px; } }
