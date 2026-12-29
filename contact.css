@@ -677,3 +677,6 @@ header .big-nav a.book, header .big-nav a.book:hover { color: white; font-weight
 header .big-nav a.book { border-radius: 10px; }
 
 .logo img { object-fit: contain; }
+
+/* Reserve the icon space so nothing shifts when the icon font arrives */
+.individual-icon-sections i, .individual-icon-sections .fa-location-dot { display: inline-block; width: 1em; height: 1em; line-height: 1; padding: 15px; text-align: center; }
