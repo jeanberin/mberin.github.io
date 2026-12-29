@@ -675,3 +675,5 @@ a.book { display: inline-flex; align-items: center; justify-content: center; min
 header .big-nav a.book, header .big-nav a.book:hover { color: white; font-weight: 800; }
 .contact-info a { display: inline-block; padding: 3px 0; }
 header .big-nav a.book { border-radius: 10px; }
+
+.logo img { object-fit: contain; }
