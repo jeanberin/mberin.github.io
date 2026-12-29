@@ -674,3 +674,4 @@ a.book { display: inline-flex; align-items: center; justify-content: center; min
 @media (max-width: 932px) { a.book { min-width: 101px; min-height: 50px; } }
 header .big-nav a.book, header .big-nav a.book:hover { color: white; font-weight: 800; }
 .contact-info a { display: inline-block; padding: 3px 0; }
+header .big-nav a.book { border-radius: 10px; }
