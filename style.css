@@ -938,3 +938,5 @@ svg {
 .service-info .filipino { color: #6b6b7b; font-weight: 600; margin: -8px 0 14px; }
 
 h1.home-main-text { margin: 0; }
+
+a.book { display: inline-block; box-sizing: border-box; color: white; font-weight: 800; text-decoration: none; text-align: center; }

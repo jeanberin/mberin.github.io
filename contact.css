@@ -668,3 +668,5 @@ iframe {
 @media screen and (max-width: 562px) {
     .contact-header .title { font-size: min(2.1em, 8.2vw); white-space: nowrap; }
 }
+
+a.book { display: inline-block; box-sizing: border-box; color: white; font-weight: 800; text-decoration: none; text-align: center; }
