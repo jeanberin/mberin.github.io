@@ -18,14 +18,14 @@ closeBtn.addEventListener('click', function() {
 
 const addDataToHTML = () => {
     // Add new services
-    if (services.length > 0) {
+    if (listServiceHTML && services.length > 0) {
         services.forEach(service => {
             let newService = document.createElement('div');
             newService.dataset.id = service.id;
             newService.classList.add('service-card');
             newService.innerHTML =
             `<div class="service-img">
-                <img loading="lazy" src="${service.image}" alt="${service.name}" loading="lazy">
+                <img loading="lazy" src="${service.image}" alt="${service.name}">
             </div>
             <div class="service-info">
                 <div class="name">${service.name}</div>
