@@ -1,24 +1,39 @@
-// Background video: the poster shows first and the video loads after the page.
-window.addEventListener('load', function () {
+// Background video: the poster shows first, then the clips play on repeat.
+(function () {
+    const hero = document.querySelector('.hero');
     const video = document.querySelector('.hero-video');
-    const button = document.querySelector('.hero-pause');
-    if (!video) return;
+    if (!hero || !video) return;
+
+    function fit() { hero.style.setProperty('--hero-top', (hero.getBoundingClientRect().top + window.scrollY) + 'px'); }
+    fit();
+    window.addEventListener('resize', fit);
 
     const small = window.matchMedia('(max-width: 700px)').matches;
-    video.poster = 'video/poster-' + (small ? 'mobile' : 'desktop') + '.webp';
+    const name = small ? 'mobile' : 'desktop';
+    video.poster = 'video/poster-' + name + '.webp';
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-    function label() {
-        button.textContent = video.paused ? '▶' : '❚❚';
-        button.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' background video');
+    // Keep the still image for people who ask for less motion or less data.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) {
+        video.removeAttribute('autoplay');
+        return;
     }
-    function start() {
-        if (!video.src) video.src = 'video/clinic-' + (small ? 'mobile' : 'desktop') + '.mp4';
+
+    let visible = true;
+    function play() { if (visible) video.play().catch(function () {}); }
+
+    window.addEventListener('load', function () {
+        fit();
         video.muted = true;
-        video.play().catch(label);
-    }
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
-    button.addEventListener('click', function () { video.paused ? start() : video.pause(); });
-    if (still) label(); else start();
-});
+        video.src = 'video/clinic-' + name + '.mp4';
+        play();
+        // Some phones block autoplay (for example in low power mode): start on the first touch.
+        document.addEventListener('pointerdown', play, { once: true });
+        // Save battery while the hero is off screen.
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+                if (visible) play(); else video.pause();
+            }).observe(hero);
+        }
+    });
+})();

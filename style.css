@@ -957,7 +957,6 @@ header .big-nav a.book { border-radius: 10px; }
 .hero .landing { position: relative; z-index: 1; width: 100%; margin: 0; padding: 120px 16px 60px; box-sizing: border-box; }
 .hero .home-main-text, .hero .home-subtext { color: #fff; }
 .hero .home-main-text .purple { color: #c9c3ff; }
-.hero-pause { position: absolute; left: 16px; bottom: 16px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .85); color: #1e1b42; cursor: pointer; }
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 48px 20px; }
 .about .inner-about { width: auto; margin: 0; }
@@ -971,3 +970,14 @@ header .big-nav a.book { border-radius: 10px; }
 }
 @media (max-width: 700px) { .hero { min-height: 85vh; } }
 .about .about-main-text { margin-bottom: 20px; }
+
+/* Hero fills the screen below the header, with clearer text */
+.hero { min-height: calc(100vh - var(--hero-top, 95px)); min-height: calc(100svh - var(--hero-top, 95px)); }
+.hero::after { background: linear-gradient(rgba(30, 27, 66, .62), rgba(30, 27, 66, .68)); }
+.hero .landing { padding: 32px 16px; }
+.hero .home-main-text { font-size: clamp(2.3rem, 5.2vw, 4.2rem); line-height: 1.2; text-shadow: 0 2px 16px rgba(0, 0, 0, .45); }
+.hero .home-main-text .purple { display: inline-block; background: #5d4fff; color: #fff; padding: 0 .28em; margin: 0 .05em; border-radius: .22em; text-shadow: none; box-shadow: 0 8px 28px rgba(93, 79, 255, .55); }
+.hero .home-subtext { font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 600; line-height: 1.5; max-width: 34em; margin-left: auto; margin-right: auto; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+.hero .landing { padding: 130px 16px 32px; }
+.hero .home-main-text { max-width: 14em; margin-left: auto; margin-right: auto; text-wrap: balance; }
+@media (max-width: 932px) { .hero .landing { padding-top: 110px; } }
