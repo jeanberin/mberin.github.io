@@ -12,7 +12,8 @@
     <meta name="description" content="M. Berin is an affordable dental clinic in Pulang Lupa, Las Piñas: cleaning (linis), pasta, bunot, braces, pustiso and more. Open Monday to Saturday, Sunday by appointment.">
     <meta property="og:type" content="website">
     <link rel="icon" href="img/icon.png">
-    <link rel="preload" as="image" href="img/landing.webp" imagesrcset="img/landing-480.webp 480w, img/landing-720.webp 720w, img/landing.webp 936w" imagesizes="(max-width: 596px) 100vw, 80vw" fetchpriority="high">
+    <link rel="preload" as="image" href="video/poster-desktop.webp" media="(min-width: 701px)" fetchpriority="high">
+    <link rel="preload" as="image" href="video/poster-mobile.webp" media="(max-width: 700px)" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
@@ -99,7 +100,9 @@
 
     <main>
         <section id="home">
-            <div class="landing">
+            <div class="hero">
+                <video class="hero-video" muted loop playsinline preload="none" poster="video/poster-desktop.webp" aria-hidden="true"></video>
+                <div class="landing">
                 <div class="inner-home">
                     <div class="home-info">
                         <h1 class="home-main-text">A<span class="purple"> dental clinic </span>in Pulang Lupa you can trust</h1>
@@ -111,9 +114,8 @@
 
                     </div>
                 </div>
-                <div class="inner-home">
-                    <img width="936" height="1024" src="img/landing.webp" srcset="img/landing-480.webp 480w, img/landing-720.webp 720w, img/landing.webp 936w" sizes="(max-width: 596px) 100vw, 80vw" fetchpriority="high" alt="dental clinic">
                 </div>
+                <button type="button" class="hero-pause" aria-label="Pause background video">❚❚</button>
             </div>
 
         </section>
@@ -121,11 +123,12 @@
         <section id="about">
             <div class="about">
                 <div class="inner-about">
-                    <img width="741" height="1000" loading="lazy" src="img/about.webp" srcset="img/about-480.webp 480w, img/about.webp 741w" sizes="(max-width: 596px) 100vw, 80vw" alt="dentist">
+                    <img width="720" height="1280" loading="lazy" src="img/reception.webp" alt="Reception area of M. Berin Dental Clinic">
                 </div>
                 <div class="inner-about">
                     <div class="about-info">
                         <div class="about-main-text">About Us</div>
+                        <ul class="about-facts"><li><b>Mon–Sat</b>9AM–6PM</li><li><b>Pulang Lupa</b>Las Piñas</li><li><b>Book by</b>Text, call or chat</li></ul>
                         <div class="about-subtext">
                             At <b>M. Berin Dental Clinic</b>, an <b>affordable dental clinic</b> in <b>Pulang Lupa, Las Piñas City</b>, we are dedicated to delivering <b>top-notch dental services</b> with a focus on <b>accessibility</b>. Our clinic is conveniently situated, making it easy for you to receive <b>quality dental care</b> without extensive travel.<br><br>
                             
@@ -535,5 +538,6 @@
             addEventListener('load', function () { setTimeout(load, 4000); });
         })();
     </script>
+<script src="hero.js"></script>
 </body>
 </html>
